@@ -38,6 +38,16 @@ describe("loadConfig", () => {
     await expect(loadConfig(tmp)).rejects.toThrow(CouchmanError);
   });
 
+  it("explains when the config imports uninstalled couchman", async () => {
+    // In a bare temp dir, `import ... from "couchman"` is unresolvable.
+    await writeFile(
+      path.join(tmp, "couchman.config.js"),
+      `import { defineConfig } from "couchman";\n` +
+        `export default defineConfig({ environments: { local: { url: "http://x:5984" } }, databases: ["d"] });`,
+    );
+    await expect(loadConfig(tmp)).rejects.toThrow(/not installed here/);
+  });
+
   it("rejects a non-URL environment url", async () => {
     await writeFile(
       path.join(tmp, "couchman.config.js"),

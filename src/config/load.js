@@ -54,9 +54,17 @@ export async function loadConfig(cwd) {
   try {
     mod = await import(pathToFileURL(file).href);
   } catch (err) {
-    throw new CouchmanError(
-      `failed to load ${path.basename(file)}: ${err.message}`,
-    );
+    const name = path.basename(file);
+    // Common footgun: the config imports "couchman" (for defineConfig) but the
+    // package isn't installed in this project — e.g. when run via bare `npx`.
+    if (err?.code === "ERR_MODULE_NOT_FOUND" && /['"]couchman['"]/.test(err.message)) {
+      throw new CouchmanError(
+        `${name} imports "couchman" but the package is not installed here.\n` +
+          `Run \`npm install --save-dev couchman\`, or drop the import and use a\n` +
+          `plain \`export default { ... }\` (defineConfig only adds editor types).`,
+      );
+    }
+    throw new CouchmanError(`failed to load ${name}: ${err.message}`);
   }
 
   if (mod.default == null) {

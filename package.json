@@ -4,6 +4,14 @@
   "description": "Manage CouchDB 3 design documents as files in your repository.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/strkopiesok/couchman.git"
+  },
+  "homepage": "https://github.com/strkopiesok/couchman#readme",
+  "bugs": {
+    "url": "https://github.com/strkopiesok/couchman/issues"
+  },
   "bin": {
     "couchman": "bin/couchman.js"
   },
