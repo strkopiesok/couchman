@@ -1,6 +1,6 @@
 {
   "name": "couchman",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Manage CouchDB 3 design documents as files in your repository.",
   "type": "module",
   "license": "MIT",
